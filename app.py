@@ -37,7 +37,7 @@ from werkzeug.utils import secure_filename
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = Path("/tmp/data")
-UPLOAD_DIR = Path(os.environ.get("UPLOAD_DIR", str(BASE_DIR / "static" / "uploads")))
+UPLOAD_DIR = Path("/tmp/data/uploads")
 
 
 def _load_dotenv_file() -> None:
@@ -60,7 +60,7 @@ def _load_dotenv_file() -> None:
 
 
 _load_dotenv_file()
-THUMB_DIR = UPLOAD_DIR / "_thumbs"
+THUMB_DIR = Path("/tmp/data/thumbs")
 THUMB_PX = 160
 DB_PATH = DATA_DIR / "auction.db"
 
